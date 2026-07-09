@@ -1,0 +1,11 @@
+# Edit this file for business-wide information used on all pages.
+# Format: KEY: value
+
+BUSINESS_NAME: Carniceria Zamora
+TAGLINE: Mexican Butcher Shop Deli
+PHONE_LABEL: Call Now
+PHONE_RAW: 6238423200
+PHONE_DISPLAY: (623) 842-3200
+ADDRESS: 6256 N 43rd Ave #1, Glendale, AZ 85301
+FOOTER_TEXT: Carniceria Zamora - Glendale, AZ
+MAP_URL: https://maps.google.com/?q=6256+N+43rd+Ave+%231,+Glendale,+AZ+85301

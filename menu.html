@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carniceria Zamora | Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+  <main>
+    <section class="section">
+      <h1 id="menuTitle" class="section__title">Menu</h1>
+      <p id="menuSubtitle">Daily favorites and ready-to-go specials.</p>
+      <div id="menuGrid" class="menu-grid"></div>
+    </section>
+  </main>
+
+  <script src="site-common.js?v=3"></script>
+  <script>
+    ZamoraSite.bootstrap("menu", () => {
+      return fetch("content/menu-sections.txt")
+        .then((r) => r.text())
+        .then((text) => {
+          const menu = ZamoraSite.parseSections(text);
+          if (menu.title) {
+            document.getElementById("menuTitle").textContent = menu.title;
+          }
+          if (menu.subtitle) {
+            document.getElementById("menuSubtitle").textContent = menu.subtitle;
+          }
+
+          const grid = document.getElementById("menuGrid");
+          menu.sections.forEach((section) => {
+            const card = document.createElement("article");
+            card.className = "menu-section";
+            const heading = document.createElement("h3");
+            heading.textContent = section.name;
+            const list = document.createElement("ul");
+            section.items.forEach((item) => {
+              const li = document.createElement("li");
+              li.textContent = item;
+              list.appendChild(li);
+            });
+            card.appendChild(heading);
+            card.appendChild(list);
+            grid.appendChild(card);
+          });
+        });
+    });
+  </script>
+</body>
+</html>

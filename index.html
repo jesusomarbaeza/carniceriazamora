@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carniceria Zamora | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <img id="heroImage" class="hero__image" src="Photos/gallery-1.png" alt="Carniceria Zamora storefront" />
+      <div class="hero__overlay">
+        <div class="hero__card">
+          <h1 id="heroTitle" class="hero__title">Carniceria Zamora</h1>
+          <p id="heroSubtitle" class="hero__subtitle">Fresh meats, hot food, and fast service every day.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section__title">Why Families Stop Here</h2>
+      <p id="introText">We serve fresh cuts, prepared favorites, and grocery essentials in one stop.</p>
+      <div id="featureList" class="feature-list"></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section__title">Quick Info</h2>
+      <div class="quick-grid">
+        <article class="quick-card">
+          <h3>Location</h3>
+          <p id="quickAddress">6256 N 43rd Ave #1, Glendale, AZ 85301</p>
+        </article>
+        <article class="quick-card">
+          <h3>Hours</h3>
+          <ul id="quickHours"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section__title">Inside The Store</h2>
+      <div id="gallery" class="gallery"></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section__title">Customer Favorites</h2>
+      <div id="favoriteItems" class="review-grid"></div>
+    </section>
+  </main>
+
+  <script src="site-common.js?v=3"></script>
+  <script>
+    ZamoraSite.bootstrap("home", (site) => {
+      return ZamoraSite.fetchSettings("content/home.txt", ["FEATURE", "GALLERY_IMAGE", "HOUR", "FAVORITE_ITEM"]).then((home) => {
+        document.getElementById("heroTitle").textContent = home.HERO_TITLE || site.BUSINESS_NAME;
+        document.getElementById("heroSubtitle").textContent = home.HERO_SUBTITLE || site.TAGLINE;
+        document.getElementById("introText").textContent = home.INTRO_TEXT || "Fresh meats and prepared food daily.";
+        document.getElementById("quickAddress").textContent = site.ADDRESS;
+
+        if (home.HERO_IMAGE) {
+          document.getElementById("heroImage").src = home.HERO_IMAGE;
+        }
+
+        const featureList = document.getElementById("featureList");
+        (home.FEATURE || []).forEach((item) => {
+          const span = document.createElement("span");
+          span.className = "feature-pill";
+          span.textContent = item;
+          featureList.appendChild(span);
+        });
+
+        const hoursEl = document.getElementById("quickHours");
+        (home.HOUR || []).forEach((line) => {
+          const li = document.createElement("li");
+          li.textContent = line;
+          hoursEl.appendChild(li);
+        });
+
+        const gallery = document.getElementById("gallery");
+        (home.GALLERY_IMAGE || []).forEach((imgPath, index) => {
+          const img = document.createElement("img");
+          img.src = imgPath;
+          img.alt = `Carniceria Zamora photo ${index + 1}`;
+          img.loading = "lazy";
+          gallery.appendChild(img);
+        });
+
+        const favorites = home.FAVORITE_ITEM || [];
+        const favoriteWrap = document.getElementById("favoriteItems");
+        favorites.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "review-card";
+          card.innerHTML = `<p>${item}</p>`;
+          favoriteWrap.appendChild(card);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

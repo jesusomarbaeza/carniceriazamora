@@ -1,0 +1,16 @@
+# Edit this file for visit page details.
+# Repeat HOUR and NOTE lines as needed.
+
+HOUR: Monday: 7:30 AM - 9:00 PM
+HOUR: Tuesday: 7:30 AM - 9:00 PM
+HOUR: Wednesday: 7:30 AM - 9:00 PM
+HOUR: Thursday: 7:30 AM - 9:00 PM
+HOUR: Friday: 7:30 AM - 9:00 PM
+HOUR: Saturday: 7:30 AM - 9:00 PM
+HOUR: Sunday: 7:30 AM - 8:00 PM
+
+NOTE: Wheelchair accessible entrance
+NOTE: Wheelchair accessible parking lot
+NOTE: Small business with quick service
+NOTE: Payments accepted: credit cards, debit cards, NFC mobile payments, SNAP/EBT
+NOTE: Free parking lot and free street parking

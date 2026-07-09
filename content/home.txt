@@ -1,0 +1,32 @@
+# Edit this file for home page content.
+# Repeat FEATURE, HOUR, GALLERY_IMAGE, and FAVORITE_ITEM lines as needed.
+
+HERO_TITLE: Fresh Meat, Hot Food, Fast Service
+HERO_SUBTITLE: Authentic butcher cuts and Mexican deli favorites in Glendale.
+HERO_IMAGE: Photos/gallery-1.png
+INTRO_TEXT: From carne asada and carnitas to burritos and tacos, we keep the flavors fresh every day.
+
+FEATURE: Best-selling carne asada and barbacoa
+FEATURE: Friendly team and quick service
+FEATURE: Fresh meats plus ready-to-eat meals
+FEATURE: SNAP/EBT accepted
+FEATURE: Free parking available
+
+HOUR: Monday - Saturday: 7:30 AM - 9:00 PM
+HOUR: Sunday: 7:30 AM - 8:00 PM
+
+GALLERY_IMAGE: Photos/gallery-1.png
+GALLERY_IMAGE: Photos/gallery-2.png
+GALLERY_IMAGE: Photos/gallery-3.png
+GALLERY_IMAGE: Photos/gallery-4.png
+GALLERY_IMAGE: Photos/gallery-5.png
+GALLERY_IMAGE: Photos/gallery-6.png
+
+FAVORITE_ITEM: Carne Asada
+FAVORITE_ITEM: Barbacoa
+FAVORITE_ITEM: Carnitas estilo Michoacan
+FAVORITE_ITEM: Chicharron de pella
+FAVORITE_ITEM: Burrito de Carnitas
+FAVORITE_ITEM: Menudo (Saturday and Sunday)
+FAVORITE_ITEM: Fresh conchas and pan dulce
+FAVORITE_ITEM: House red salsa and guacamole

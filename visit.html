@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carniceria Zamora | Visit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+  <main>
+    <section class="section">
+      <h1 class="section__title">Visit Us</h1>
+      <div class="visit-wrap">
+        <article class="visit-card">
+          <h3>Store Details</h3>
+          <p><strong>Address:</strong> <span id="visitAddress"></span></p>
+          <p><strong>Phone:</strong> <span id="visitPhone"></span></p>
+          <p><strong>Hours:</strong></p>
+          <ul id="visitHours"></ul>
+        </article>
+        <article class="visit-card">
+          <h3>Good To Know</h3>
+          <ul id="visitNotes"></ul>
+          <p style="margin-top: 1rem;"><a id="mapLink" class="call-btn" target="_blank" rel="noopener" href="#">Open In Google Maps</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="site-common.js?v=3"></script>
+  <script>
+    ZamoraSite.bootstrap("visit", (site) => {
+      return ZamoraSite.fetchSettings("content/visit.txt", ["HOUR", "NOTE"]).then((visit) => {
+        document.getElementById("visitAddress").textContent = site.ADDRESS;
+        document.getElementById("visitPhone").textContent = site.PHONE_DISPLAY;
+        document.getElementById("mapLink").href = site.MAP_URL;
+
+        const hoursList = document.getElementById("visitHours");
+        (visit.HOUR || []).forEach((line) => {
+          const li = document.createElement("li");
+          li.textContent = line;
+          hoursList.appendChild(li);
+        });
+
+        const notesList = document.getElementById("visitNotes");
+        (visit.NOTE || []).forEach((line) => {
+          const li = document.createElement("li");
+          li.textContent = line;
+          notesList.appendChild(li);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

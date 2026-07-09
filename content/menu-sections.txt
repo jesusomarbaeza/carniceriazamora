@@ -1,0 +1,28 @@
+# Edit this file for the menu page.
+# Format:
+# TITLE: ...
+# SUBTITLE: ...
+# SECTION: Section Name
+# ITEM: Item name - detail - price
+
+TITLE: Menu Favorites
+SUBTITLE: Simple favorites, fair prices, and fresh flavor every day.
+
+SECTION: Quick Meals
+ITEM: Tacos - Choice of meats - $1.50
+ITEM: Burritos - Carnitas, pastor, or asada - $3.99
+ITEM: Tortas - Jamon, asada, or carnitas - $3.99
+ITEM: Quesadillas - Asada - $3.99
+
+SECTION: By The Pound
+ITEM: Carnitas - per lb. - $4.99
+ITEM: Barbacoa - per lb. - $4.99
+
+SECTION: Hot Counter Specials
+ITEM: Platillo Mixto - $4.99
+ITEM: Flautas - $4.99
+ITEM: Menudo (Saturday and Sunday) - $3.99
+
+SECTION: Extras
+ITEM: Guacamole Large - $3.99
+ITEM: Guacamole Small - $1.99
